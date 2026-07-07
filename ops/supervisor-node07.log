@@ -1,0 +1,7 @@
+2026-06-28 22:31:05 node07 procmon[812]: starting service kvcached, cmd="/opt/kvcached/build/kvcached -c /etc/kvcached/kvcached.conf", pid=18422
+2026-06-29 03:00:01 node07 procmon[812]: health check ok, service kvcached pid=18422
+2026-06-30 03:00:01 node07 procmon[812]: health check ok, service kvcached pid=18422
+2026-06-30 10:34:22 node07 procmon[812]: service kvcached (pid=18422) exited on signal 11 (core dumped), uptime=129794s
+2026-06-30 10:34:23 node07 procmon[812]: core written to /var/cores/kvcached.18422.core (truncated, disk quota)
+2026-06-30 10:34:26 node07 procmon[812]: restarting service kvcached (attempt 1, backoff 2s), pid=21847
+2026-06-30 11:52:07 node07 procmon[812]: maintenance flag set by operator, node drained from access pool
