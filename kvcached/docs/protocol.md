@@ -63,7 +63,7 @@ STATS\r\n
 |---|---|
 | version | 服务版本 |
 | items | 当前条目数 |
-| used_memory | 记账内存用量(字节) |
+| used_memory | 记账内存用量(字节),即时反映逻辑删除后的存活条目占用 |
 | mem_limit | 记账上限(字节) |
 | evictions | 累计 LRU 淘汰条数 |
 | expired_lazy | 累计惰性过期删除条数(命令路径触发) |

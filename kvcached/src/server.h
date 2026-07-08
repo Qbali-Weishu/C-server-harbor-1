@@ -14,7 +14,11 @@ typedef struct kvc_server {
     kvc_config cfg;
     kv_db db;
 
+#ifdef __linux__
     int epfd;
+#else
+    int kq;
+#endif
     int lfd;
 
     kvc_conn **conns;

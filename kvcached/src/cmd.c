@@ -102,12 +102,14 @@ void cmd_on_body(kvc_server *srv, kvc_conn *c, const char *body, uint32_t vlen)
 
     kv_entry *e = db_lookup(db, c->pend_key, c->pend_klen, now);
     if (e) {
-        int reserved = db_make_room_for_swap(db, e->vlen, vlen);
+        /* overwrite in place: the old and the new value buffer briefly
+         * coexist during the swap, so reserve room for the swap first */
+        int reserved = db_make_room_for_swap(db, e, vlen);
         if (reserved > 0)
             log_evictions(db, c, reserved, now);
 
         uint32_t old_vlen = e->vlen;
-        if (entry_set_value_with_accounting(&db->mem, e, body, vlen) != 0) {
+        if (entry_set_value(e, body, vlen) != 0) {
             conn_reply(c, "-ERR out of memory\r\n");
             goto done;
         }

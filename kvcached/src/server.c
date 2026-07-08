@@ -1,3 +1,4 @@
+#ifdef __linux__
 #include "server.h"
 
 #include <arpa/inet.h>
@@ -315,3 +316,4 @@ void server_shutdown(kvc_server *srv)
     if (srv->epfd >= 0) close(srv->epfd);
     db_destroy(&srv->db);
 }
+#endif
